@@ -1,0 +1,48 @@
+# pi-hub — moduli attivi e impostazioni. MAI segreti qui (vanno in .env).
+# Dopo ogni modifica: sudo systemctl restart pi-hub
+timezone: Europe/Zurich
+
+modules:
+  # Modulo di prova del passo 1 (/ping, /demo_errore). Da spegnere quando system/radar sono attivi.
+  demo:
+    enabled: true
+
+  # Modulo che fallisce apposta dentro register(): per provare l'isolamento del loader.
+  crashtest:
+    enabled: false
+
+  # Passo 2 — ancora da scrivere
+  system:
+    enabled: false
+    check_interval_min: 5
+    temp_max_c: 75
+    disk_max_pct: 90
+
+  # Passo 3 — ancora da scrivere
+  radar:
+    enabled: false
+    run_time: "07:30"
+    run_days: [mon, tue, wed, thu, fri]
+    backfill_days: 30          # solo al primo avvio (db vuoto)
+    candidates_per_pick: 20
+    model: claude-sonnet-5-5
+    imap_drafts_folder: Drafts # da verificare su Hostpoint (LIST con flag \Drafts)
+    # Tutto l'Oberwallis. Nomi da verificare con l'elenco ufficiale UST/BFS quando si
+    # scrive la fonte SHAB. Confronto senza maiuscole/accenti.
+    communes:
+      # Bezirk Brig
+      [Brig-Glis, Naters, Ried-Brig, Termen, Eggerberg, Simplon, Zwischbergen,
+      # Bezirk Visp
+       Visp, Baltschieder, Lalden, Visperterminen, Zeneggen, Stalden, Staldenried, Eisten,
+       Embd, Törbel, Grächen, St. Niklaus, Randa, Täsch, Zermatt,
+       Saas-Fee, Saas-Grund, Saas-Almagell, Saas-Balen,
+      # Bezirk Östlich Raron
+       Bitsch, Mörel-Filet, Riederalp, Bettmeralp, Bister, Grengiols,
+      # Bezirk Westlich Raron
+       Raron, Ausserberg, Bürchen, Unterbäch, Eischoll, Niedergesteln, Steg-Hohtenn,
+       Ferden, Kippel, Wiler (Lötschen), Blatten,
+      # Bezirk Leuk
+       Leuk, Gampel-Bratsch, Turtmann-Unterems, Agarn, Ergisch, Oberems, Guttet-Feschel,
+       Albinen, Leukerbad, Inden, Salgesch, Varen,
+      # Bezirk Goms
+       Fiesch, Fieschertal, Lax, Ernen, Binn, Bellwald, Goms, Obergoms]
