@@ -31,5 +31,9 @@ python -m pytest
 
 ## Moduli
 
+- **system**: `/stato` (temperatura CPU, CPU, RAM, disco, uptime) e avvisi quando si superano
+  le soglie `temp_max_c` / `disk_max_pct`. La temperatura si legge solo sul Pi: su Windows
+  risulta "non disponibile".
+
 Si accendono e spengono in `config.yaml` (`enabled: true/false`) + riavvio.
 Come aggiungerne uno nuovo: vedi "Aggiungere un nuovo modulo" in CLAUDE.md.

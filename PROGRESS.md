@@ -21,13 +21,28 @@
   - `.env.example`, `.gitignore`, `requirements.txt`, README provvisorio.
   - `tests/test_core.py`: 28 test verdi (`python -m pytest`).
 
+- 2026-12-01: **Passo 2 — modulo system FATTO** ✅ (temperatura da verificare sul Pi).
+  - Prova manuale sul PC: ok. La parte soglia/riavvio/ritorno è stata verificata da Claude
+    con 3 riavvii veri e Telegram simulato (1 avviso, nessun doppione, 1 "tornato normale").
+  - `modules/system/` (`/stato` + controllo ogni 5 min, primo controllo 15 s dopo l'avvio),
+    acceso in `config.yaml`; dipendenza `psutil`.
+  - Avviso solo al cambio di stato, salvato in `data/system.db`. Se l'avviso non parte
+    (Telegram giù) lo stato non cambia e si riprova al controllo successivo.
+  - Allarme solo se il valore **supera** la soglia (uguale = normale).
+  - Corretto un commento in `core/context.py`: `run_repeating` senza `first` parte dopo un
+    intervallo, non subito.
+  - Test: 49 verdi. Su Windows la temperatura non è leggibile: si verifica sul Pi (passo 4).
+
 ## Branch attuale
-- `main` (locale, nessun commit; remote https://github.com/astraswiss/pi-hub.git)
+- `main` — commit del core su GitHub (https://github.com/astraswiss/pi-hub.git).
+  Passo 2 non ancora in commit.
 
 ## Prossimo passo
-- Commit del core (quando Mergim lo chiede).
-- Passo 2 — modulo system (/stato + job allarmi temperatura/disco).
+- Commit del passo 2 (quando Mergim lo chiede).
+- Passo 3 — modulo radar (punti critici: IMAP, schema db, firma → valutare `/model opus`).
 
 ## Idee per dopo
 - Controllare che l'email trovata non sia già nel db outreach di mirdita-agent (sent/stop).
 - Backup automatico di `data/*.db`.
+- system: margine di rientro (es. "tornato normale" solo 3 °C sotto la soglia), per evitare
+  avvisi a ripetizione se il valore oscilla intorno al limite.

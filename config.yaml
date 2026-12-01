@@ -11,12 +11,12 @@ modules:
   crashtest:
     enabled: false
 
-  # Passo 2 — ancora da scrivere
+  # Salute del Pi: /stato + avvisi quando si supera una soglia
   system:
-    enabled: false
-    check_interval_min: 5
-    temp_max_c: 75
-    disk_max_pct: 90
+    enabled: true
+    check_interval_min: 5      # ogni quanti minuti controllare
+    temp_max_c: 75             # avviso se la CPU supera questa temperatura (°C)
+    disk_max_pct: 90           # avviso se il disco è pieno oltre questa percentuale
 
   # Passo 3 — ancora da scrivere
   radar:

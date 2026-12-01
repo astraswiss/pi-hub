@@ -4,7 +4,10 @@ PyYAML~=6.0
 python-dotenv~=1.2
 tzdata  # time zones on systems without /usr/share/zoneinfo (Windows)
 
+# system module
+psutil~=7.2
+
 # tests
 pytest~=9.2
 
-# system (step 2) and radar (step 3) dependencies are added in their own steps.
+# radar (step 3) dependencies are added in its own step.

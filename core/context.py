@@ -137,7 +137,11 @@ class ModuleContext:
         interval: float | timedelta,
         first: float | timedelta | None = None,
     ) -> None:
-        """Run every `interval` (seconds or timedelta). First run: `first`, default immediately."""
+        """Run every `interval` (seconds or timedelta).
+
+        First run after `first` (seconds from now or timedelta); default: after one interval.
+        0 does not mean "now" (APScheduler limitation): use a few seconds instead.
+        """
         seconds = interval.total_seconds() if isinstance(interval, timedelta) else float(interval)
         if seconds <= 0:
             raise ValueError("interval must be positive")
